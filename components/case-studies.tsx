@@ -1,0 +1,36 @@
+import { assetPath } from '../app/assets';
+import { ArrowUpRight } from 'lucide-react';
+import { portfolio } from '../app/cases';
+
+export function CaseStudies() {
+  return (
+    <section className="case-studies section" id="cases" aria-labelledby="case-studies-title">
+      <div className="shell">
+        <h2 id="case-studies-title">{portfolio.title}</h2>
+        <p className="section-lead">{portfolio.description}</p>
+        <div className="case-grid">
+          {portfolio.items.map((item) => (
+            <article className="case-card" key={item.id}>
+              <img className="case-image" src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} width={1200} height={750} loading="lazy" decoding="async" />
+              <div className="case-copy">
+                <div className="case-header">
+                  <div>
+                    <p className="case-category">{item.category}</p>
+                    <h3>{item.title}</h3>
+                  </div>
+                  <a className="case-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${portfolio.linkLabel} ${item.title}`}>
+                    {portfolio.linkLabel}<ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+                <dl>
+                  <div><dt>{portfolio.workLabel}</dt><dd>{item.work}</dd></div>
+                  <div><dt>{portfolio.journeyLabel}</dt><dd>{item.journey}</dd></div>
+                </dl>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
