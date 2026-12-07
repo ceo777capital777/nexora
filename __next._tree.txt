@@ -1,5 +1,5 @@
-:HL["/nexora/_next/static/css/8d6d9f7501a4c6aa.css","style"]
+:HL["/nexora/_next/static/css/0c222ce9dfed28da.css","style"]
 :HL["/nexora/nexora.webp","image"]
 :HL["/nexora/kitchen.jpg","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"dp4v_MbRXzPXFgtGoWbUw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"c7fu6FD7T9NsFb9jD7Y9o","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
