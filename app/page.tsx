@@ -46,7 +46,13 @@ export default function Home() {
       </div></section>
       <CaseStudies />
       {content.future.title && content.future.description && <section className="section shell"><h2>{content.future.title}</h2><p>{content.future.description}</p></section>}
-      <section className="shell final-wrap"><div className="final-card"><div><h2>{content.final.title}</h2><p>{content.final.description}</p><Action /></div><div className="final-art" aria-hidden="true"><div /><div /><div /><ArrowUpRight /></div></div></section>
+      <section className="shell final-wrap"><div className="final-card"><div><h2>{content.final.title}</h2><p>{content.final.description}</p>
+        <div className="final-actions">
+          <Action />
+          <a className="manager-link" href={content.final.manager.url} target="_blank" rel="noopener noreferrer">
+            {content.final.manager.label}<ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div></div><div className="final-art" aria-hidden="true"><div /><div /><div /><ArrowUpRight /></div></div></section>
     </main>
     <footer className="shell footer"><a href="#top" className="brand" aria-label="NEXORA, в начало"><img src={assetPath('/nexora.webp')} width="115" height="23" alt="NEXORA" /></a><a href={content.bot} target="_blank" rel="noopener noreferrer">Telegram <ArrowUpRight size={15} aria-hidden="true" /></a></footer>
   </>;

@@ -161,9 +161,12 @@ h2 { font-size: clamp(34px, 4.1vw, 58px); letter-spacing: -.063em; line-height: 
 .final-card { position: relative; isolation: isolate; overflow: hidden; background: #203ef0; color: white; border-radius: 18px; padding: 53px 50px; }
 .final-card h2 { max-width: 620px; }
 .final-card p { color: #e5eaff; font-size: 17px; margin-top: 13px; }
-.final-card .action { background: white; color: #1d39dc; margin-top: 24px; }
+.final-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 24px; }
+.final-card .action { background: white; color: #1d39dc; }
 .final-card .action:hover { background: #e9eeff; }
-.final-card .action:focus-visible { outline-color: white; }
+.manager-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; font-weight: 650; }
+.manager-link:hover { text-decoration: underline; }
+.final-actions a:focus-visible { outline-color: white; }
 .final-art { position: absolute; inset: 0 0 0 62%; pointer-events: none; z-index: -1; }
 .final-art div { position: absolute; width: 345px; height: 345px; border: 1px solid #ffffff55; transform: rotate(-24deg) skew(8deg); border-radius: 40px; left: 16%; top: -38%; }
 .final-art div:nth-child(2) { left: 23%; top: -17%; }
