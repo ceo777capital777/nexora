@@ -58,7 +58,7 @@ export function HeroVisual() {
     <div className="hero-ad"><AdPanel /></div>
     <div className="hero-crm"><CrmPanel /></div>
     <div className="hero-cursor"><MousePointer2 size={20} fill="currentColor" /></div>
-    <svg className="hero-route" viewBox="0 0 640 520" preserveAspectRatio="none" fill="none"><path d="M110 156V225Q110 249 140 249H202M344 328H410Q439 328 439 358V390" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 5" /><circle cx="110" cy="155" r="4" fill="currentColor" /><circle cx="439" cy="390" r="4" fill="currentColor" /></svg>
+    <svg className="hero-route" viewBox="0 0 640 520" preserveAspectRatio="none" fill="none"><path d="M110 156V225Q110 249 140 249H202M344 328H410Q439 328 439 358V390" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 5" /><path className="hero-route-signal" d="M110 156V225Q110 249 140 249H202C272 249 267 328 344 328H410Q439 328 439 358V390" pathLength="100" /><circle cx="110" cy="155" r="4" fill="currentColor" /><circle cx="439" cy="390" r="4" fill="currentColor" /></svg>
     <div className="visual-bottom"><span>{d.ad} <ArrowDownRight size={12} /> {content.stages[0].title} <ArrowDownRight size={12} /> {d.telegram} <ArrowDownRight size={12} /> {d.crm}</span></div>
   </div>;
 }

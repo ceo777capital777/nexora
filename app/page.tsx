@@ -1,3 +1,4 @@
+import { AiDemo } from '../components/ai-demo';
 import { ProcessSteps } from '../components/process-steps';
 import { CustomerConfirmation, FirstLaunch } from '../components/launch-sections';
 import { assetPath } from './assets';
@@ -32,6 +33,7 @@ export default function Home() {
       </section>
       <Funnel />
       <CustomerConfirmation />
+      <AiDemo />
       <section className="services shell section" id="services">
         <div className="eyebrow"><span className="blue-dot" />{content.nav[0].label}</div>
         <h2>{content.services.title}</h2><p className="section-lead">{content.services.description}</p>
