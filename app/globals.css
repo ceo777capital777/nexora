@@ -394,3 +394,58 @@ h2 { font-size: clamp(34px, 4.1vw, 58px); letter-spacing: -.063em; line-height: 
   .confirmation-inner,.first-launch-grid { grid-template-columns: 1fr; }
   .first-launch-grid { gap: 10px; }
 }
+
+.launch-icon { position: relative; }
+.launch-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+.launch-icon[data-effect="notification"]::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #edf1ff;
+  transform: translate(4px, -10px);
+}
+.launch-icon[data-effect="product"]::after { transform: translate(-50%, -2px); }
+.launch-icon[data-effect="time-slot"]::after {
+  width: 6px;
+  height: 5px;
+  transform: translate(1px, -1px);
+}
+.first-launch-card:is(:hover, :focus-within) .launch-icon::after { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation-icon-enter svg { animation: confirmation-check-in 300ms ease-out both; }
+  .first-launch-card:is(:hover, :focus-within) .launch-icon[data-effect="notification"]::after {
+    animation: launch-indicator-in 260ms ease-out both;
+  }
+  .first-launch-card:is(:hover, :focus-within) .launch-icon[data-effect="product"]::after {
+    animation: launch-product-drop 340ms ease-out both;
+  }
+  .first-launch-card:is(:hover, :focus-within) .launch-icon[data-effect="time-slot"]::after {
+    animation: launch-indicator-in 280ms ease-out both;
+  }
+
+  @keyframes confirmation-check-in {
+    from { opacity: 0; transform: scale(.65); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes launch-indicator-in {
+    from { opacity: 0; scale: .55; }
+    to { opacity: 1; scale: 1; }
+  }
+  @keyframes launch-product-drop {
+    from { opacity: 0; translate: 0 -12px; }
+    40% { opacity: 1; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

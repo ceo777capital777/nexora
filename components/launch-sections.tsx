@@ -1,7 +1,12 @@
-import { Bell, CalendarDays, Check, ShoppingBag } from 'lucide-react';
+import { Bell, CalendarDays, ShoppingBag } from 'lucide-react';
 import { content } from '../app/content';
+import { ConfirmationIcon } from './confirmation-icon';
 
-const launchIcons = [Bell, ShoppingBag, CalendarDays];
+const launchIcons = [
+  { Icon: Bell, effect: 'notification' },
+  { Icon: ShoppingBag, effect: 'product' },
+  { Icon: CalendarDays, effect: 'time-slot' },
+];
 
 export function CustomerConfirmation() {
   const { confirmation, demo } = content;
@@ -15,7 +20,7 @@ export function CustomerConfirmation() {
         <div className="confirmation-example">
           <div className="confirmation-label"><span className="blue-dot" />{confirmation.example}</div>
           <div className="confirmation-message">
-            <div className="confirmation-icon"><Check size={21} aria-hidden="true" /></div>
+            <ConfirmationIcon />
             <div>
               <p className="confirmation-request">{demo.request}</p>
               <p className="confirmation-status">{confirmation.status}</p>
@@ -37,10 +42,10 @@ export function FirstLaunch() {
         <p className="section-lead">{firstLaunch.description}</p>
         <div className="first-launch-grid">
           {firstLaunch.items.map((item, index) => {
-            const Icon = launchIcons[index];
+            const { Icon, effect } = launchIcons[index];
             return (
-              <article className="service" key={item.title}>
-                <div className="service-icon"><Icon size={25} aria-hidden="true" /></div>
+              <article className="service first-launch-card" key={item.title}>
+                <div className="service-icon launch-icon" data-effect={effect} aria-hidden="true"><Icon size={25} /></div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
