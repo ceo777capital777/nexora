@@ -1,3 +1,4 @@
+import { ProcessSteps } from '../components/process-steps';
 import { CustomerConfirmation, FirstLaunch } from '../components/launch-sections';
 import { assetPath } from './assets';
 import { ArrowDown, ArrowUpRight, Bot, CodeXml, Megaphone, Workflow } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function Home() {
       <FirstLaunch />
       <section className="process section" id="process"><div className="shell process-inner">
         <h2>{content.process.title}</h2>
-        <ol>{content.process.steps.map((step, index) => <li key={step}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{step}</h3>{index === 3 && <p>{content.process.details}</p>}</div></li>)}</ol>
+        <ProcessSteps />
       </div></section>
       <CaseStudies />
       {content.future.title && content.future.description && <section className="section shell"><h2>{content.future.title}</h2><p>{content.future.description}</p></section>}

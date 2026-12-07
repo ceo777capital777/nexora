@@ -13,7 +13,7 @@ const poses: Pose[][] = [
   [[58, 53, 38, -7, 1, 1], [25, 55, -130, 13, .92, .57], [29, 48, -180, 14, .72, .24], [37, 22, 0, 0, .49, 1]],
   [[78, 70, -160, -15, .76, 0], [60, 49, 60, -5, 1.07, 1], [22, 47, -38, 12, .87, .55], [63, 22, 0, 0, .58, 1]],
   [[82, 65, -170, -12, .75, 0], [84, 70, -135, -10, .72, 0], [59, 44, 88, -5, 1.13, 1], [87, 22, 0, 0, .58, 1]],
-  [[65, 75, -180, 0, .74, 0], [65, 75, -160, 0, .78, 0], [68, 78, 40, 4, .91, 1], [90, 43, -30, -4, .64, 0]],
+  [[88, 83, 40, 4, .91, 0], [88, 83, 40, 4, .91, 0], [68, 78, 40, 4, .91, 1], [90, 43, -30, -4, .64, 0]],
   [[54, 77, -160, 0, .75, 0], [54, 77, -160, 0, .75, 0], [54, 77, -160, 0, .75, 0], [53, 72, 20, 0, 1, 1]],
 ];
 
@@ -85,12 +85,14 @@ export default function Scene(props: SceneProps) {
   const poseProgress = index + transition * transition * (3 - 2 * transition);
   const assembly = Math.max(0, 1 - props.progress * 5);
   const conversation = Math.max(0, Math.min(1, (props.progress - .55) / .43));
+  const noticeEntrance = Math.max(0, Math.min(1, (props.progress - 1.59) / .32));
+  const noticeProgress = index === 1 ? 2 - (1 - noticeEntrance) ** 3 : poseProgress;
   const visible = [[0, 1], [2], [3, 4], [5]][active];
 
   return <div className="scene-visual" style={{ "--assembly": assembly, "--conversation": conversation } as CSSProperties}>
     <div className="visual-top" aria-hidden="true"><span><i /> {content.demo.stageLabel}</span><span>0{active + 1} — 04</span></div>
     <div className="scene-layers">
-      {panels.map((Panel, index) => <div key={index} className={`scene-layer layer-${index}`} style={layerStyle(poses[index], poseProgress)} aria-hidden={!visible.includes(index)}><Panel /></div>)}
+      {panels.map((Panel, index) => <div key={index} className={`scene-layer layer-${index}`} style={layerStyle(poses[index], Panel === Notice ? noticeProgress : poseProgress)} aria-hidden={!visible.includes(index)}><Panel /></div>)}
     </div>
     <div className="scene-canvas" aria-hidden="true">
       <SceneBoundary onFailure={props.onFailure}>

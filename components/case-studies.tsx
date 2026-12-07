@@ -1,3 +1,4 @@
+import { CaseScreenshot } from './case-screenshot';
 import { assetPath } from '../app/assets';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolio } from '../app/cases';
@@ -11,7 +12,7 @@ export function CaseStudies() {
         <div className="case-grid">
           {portfolio.items.map((item) => (
             <article className="case-card" key={item.id}>
-              <img className="case-image" src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} width={1200} height={750} loading="lazy" decoding="async" />
+              <CaseScreenshot src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} title={item.title} />
               <div className="case-copy">
                 <div className="case-header">
                   <div>
