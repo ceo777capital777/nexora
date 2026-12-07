@@ -1,3 +1,4 @@
+import { CustomerConfirmation, FirstLaunch } from '../components/launch-sections';
 import { assetPath } from './assets';
 import { ArrowDown, ArrowUpRight, Bot, CodeXml, Megaphone, Workflow } from 'lucide-react';
 import { content } from './content';
@@ -29,6 +30,7 @@ export default function Home() {
         <HeroVisual />
       </section>
       <Funnel />
+      <CustomerConfirmation />
       <section className="services shell section" id="services">
         <div className="eyebrow"><span className="blue-dot" />{content.nav[0].label}</div>
         <h2>{content.services.title}</h2><p className="section-lead">{content.services.description}</p>
@@ -37,6 +39,7 @@ export default function Home() {
           return <article className="service" key={service.title}><div className="service-icon"><Icon size={25} aria-hidden="true" /></div><h3>{service.title}</h3><p>{service.description}</p></article>;
         })}</div>
       </section>
+      <FirstLaunch />
       <section className="process section" id="process"><div className="shell process-inner">
         <h2>{content.process.title}</h2>
         <ol>{content.process.steps.map((step, index) => <li key={step}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h3>{step}</h3>{index === 3 && <p>{content.process.details}</p>}</div></li>)}</ol>
