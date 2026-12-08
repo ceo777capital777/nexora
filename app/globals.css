@@ -910,3 +910,57 @@ html:has(.case-dialog[open]) { overflow: hidden; }
   .architecture-flow { --architecture-gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 19px; }
   .architecture-node:not(:last-child)::after { top: 100%; left: 30px; width: 2px; height: var(--architecture-gap); }
 }
+
+.case-carousel-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; }
+.case-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #cbd9f4;
+  border-radius: 9px;
+  background: var(--glass-light);
+  color: #233d9b;
+  cursor: pointer;
+}
+.case-carousel-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.case-carousel-controls button[aria-disabled="false"]:hover { background: #e3ebff; }
+.case-grid.case-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - 20px) / 2);
+  align-items: start;
+  gap: 20px;
+  margin-top: 11px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #9fb3ef transparent;
+  scrollbar-width: thin;
+}
+.case-carousel-track .case-card { scroll-snap-align: start; min-width: 0; }
+.flowers-order { margin-top: 15px; padding-top: 11px; border-top: 1px solid var(--line); }
+.flowers-order summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; cursor: pointer; color: #233d9b; font-size: 14px; font-weight: 720; list-style: none; }
+.flowers-order summary::-webkit-details-marker { display: none; }
+.flowers-order[open] summary svg { transform: rotate(180deg); }
+.flowers-order ol { display: grid; gap: 12px; padding: 8px 0 0; list-style: none; }
+.flowers-order li { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.flowers-order h4 { margin: 0; font-size: 14px; font-weight: 700; }
+.flowers-order .case-preview { border: 1px solid var(--line); border-radius: 9px; }
+.flowers-order .case-preview-icon { width: 34px; height: 34px; bottom: 8px; right: 8px; }
+.flowers-message {
+  margin: 0;
+  padding: 13px;
+  color: #14392d;
+  background: #e7f6ec;
+  border: 1px solid #b9dbcb;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .case-grid.case-carousel-track { grid-auto-columns: 90%; gap: 12px; }
+}

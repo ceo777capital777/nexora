@@ -1,3 +1,5 @@
+import { CaseCarousel } from './case-carousel';
+import { FlowersOrder } from './flowers-order';
 import { CaseScreenshot } from './case-screenshot';
 import { assetPath } from '../app/assets';
 import { ArrowUpRight } from 'lucide-react';
@@ -9,7 +11,7 @@ export function CaseStudies() {
       <div className="shell">
         <h2 id="case-studies-title">{portfolio.title}</h2>
         <p className="section-lead">{portfolio.description}</p>
-        <div className="case-grid">
+        <CaseCarousel>
           {portfolio.items.map((item) => (
             <article className="case-card" key={item.id}>
               <CaseScreenshot src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} title={item.title} />
@@ -27,10 +29,11 @@ export function CaseStudies() {
                   <div><dt>{portfolio.workLabel}</dt><dd>{item.work}</dd></div>
                   <div><dt>{portfolio.journeyLabel}</dt><dd>{item.journey}</dd></div>
                 </dl>
+                {item.id === 'flowers' && <FlowersOrder />}
               </div>
             </article>
           ))}
-        </div>
+        </CaseCarousel>
       </div>
     </section>
   );
