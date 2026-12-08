@@ -1,3 +1,5 @@
+import { LaunchReview } from '../components/launch-review';
+import { DashboardDemo, StackBuilder } from '../components/launch-tools';
 import { AutomationArchitecture } from '../components/automation-architecture';
 import { AiDemo } from '../components/ai-demo';
 import { ProcessSteps } from '../components/process-steps';
@@ -45,10 +47,13 @@ export default function Home() {
         })}</div>
       </section>
       <FirstLaunch />
+      <StackBuilder />
       <section className="process section" id="process"><div className="shell process-inner">
         <h2>{content.process.title}</h2>
         <ProcessSteps />
       </div></section>
+      <LaunchReview />
+      <DashboardDemo />
       <CaseStudies />
       {content.future.title && content.future.description && <section className="section shell"><h2>{content.future.title}</h2><p>{content.future.description}</p></section>}
       <section className="shell final-wrap"><div className="final-card"><div><h2>{content.final.title}</h2><p>{content.final.description}</p>
