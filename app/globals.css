@@ -759,3 +759,68 @@ html:has(.case-dialog[open]) { overflow: hidden; }
     backdrop-filter: none;
   }
 }
+
+.hero-visual {
+  border-color: #27395b;
+  background-color: #101b32;
+  background-image:
+    radial-gradient(ellipse at 68% 47%, #3c65e487, transparent 53%),
+    radial-gradient(ellipse at 25% 80%, #23548e75, transparent 56%),
+    linear-gradient(#9fb8ff13 1px, transparent 1px),
+    linear-gradient(90deg, #9fb8ff13 1px, transparent 1px),
+    linear-gradient(146deg, #1a2848, #10192f 68%);
+  background-size: auto, auto, 30px 30px, 30px 30px, auto;
+  box-shadow: inset 0 1px 1px #b1c8ff6e, 0 24px 55px #2139672b;
+}
+.hero-visual::before {
+  background: linear-gradient(125deg, #91b6ff22, transparent 30%, transparent 78%, #527eef20);
+}
+.hero-visual .visual-top { color: #d7e3ff; }
+.hero-visual .visual-top i {
+  background: #99c7ff;
+  box-shadow: 0 0 0 4px #80a9ff2b, 0 0 14px #76adff;
+}
+.hero-orbits {
+  position: absolute;
+  inset: 9% -14% 6%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: rotate(-20deg);
+}
+.hero-orbits i {
+  grid-area: 1 / 1;
+  width: 92%;
+  height: 66%;
+  border-radius: 50%;
+  border: 1px solid #99b5ff44;
+}
+.hero-orbits i:nth-child(2) { width: 83%; height: 54%; border-color: #80aeff60; }
+.hero-orbits i:nth-child(3) { width: 73%; height: 43%; border-color: #87c3ff40; }
+.hero-visual .hero-route { color: #a4d5ff; filter: drop-shadow(0 0 5px #649dff); }
+.hero-visual .hero-route-signal { stroke-width: 5; }
+.hero-visual .hero-site .panel { box-shadow: inset 0 1px 1px white, 0 21px 42px #050c21a6; }
+.hero-visual .visual-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  color: #e5edff;
+}
+.hero-visual .visual-bottom span {
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  min-height: 27px;
+  border: 1px solid #9db8ff50;
+  border-radius: 6px;
+  background: #192b4de8;
+}
+.hero-visual .visual-bottom svg { flex: none; color: #a6ccff; }
+.ai-demo-panel { border: 1px solid #354c7b; }
+.ai-demo-flow h3 { padding-bottom: 10px; border-bottom: 1px solid #9cb8ff48; }
+.ai-demo-arrow { box-shadow: inset 0 1px 2px #b1c8ff6b, 0 0 19px #8ba9ff47; }
+.ai-demo-output dl div { border-left: 2px solid #7d9de78a; }
+@media (max-width: 440px) {
+  .hero-visual .visual-bottom { left: 10px; right: 10px; gap: 4px; font-size: 10px; }
+  .hero-visual .visual-bottom svg { width: 9px; }
+}
