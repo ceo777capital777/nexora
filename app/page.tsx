@@ -1,3 +1,4 @@
+import { AutomationArchitecture } from '../components/automation-architecture';
 import { AiDemo } from '../components/ai-demo';
 import { ProcessSteps } from '../components/process-steps';
 import { CustomerConfirmation, FirstLaunch } from '../components/launch-sections';
@@ -34,6 +35,7 @@ export default function Home() {
       <Funnel />
       <CustomerConfirmation />
       <AiDemo />
+      <AutomationArchitecture />
       <section className="services shell section" id="services">
         <div className="eyebrow"><span className="blue-dot" />{content.nav[0].label}</div>
         <h2>{content.services.title}</h2><p className="section-lead">{content.services.description}</p>

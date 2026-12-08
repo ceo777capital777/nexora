@@ -824,3 +824,89 @@ html:has(.case-dialog[open]) { overflow: hidden; }
   .hero-visual .visual-bottom { left: 10px; right: 10px; gap: 4px; font-size: 10px; }
   .hero-visual .visual-bottom svg { width: 9px; }
 }
+
+.architecture { padding-bottom: 0; }
+.architecture-flow {
+  --architecture-gap: 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--architecture-gap);
+  list-style: none;
+  padding: clamp(14px, 3vw, 30px);
+  margin-top: 26px;
+  border: 1px solid #d3def4;
+  border-radius: 20px;
+  background:
+    linear-gradient(#647ed510 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #647ed510 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 82% 25%, #cbd9ff, #f8fbff 76%);
+  box-shadow: var(--glass-rim);
+}
+.architecture-node { position: relative; }
+.architecture-node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 41px;
+  left: 100%;
+  width: var(--architecture-gap);
+  height: 2px;
+  background: #899feb;
+  pointer-events: none;
+}
+.architecture-node details {
+  border: 1px solid #b9c9ed;
+  border-radius: 13px;
+  background: var(--glass-light);
+  box-shadow: var(--glass-rim), 0 7px 17px #253d7714;
+}
+.architecture-node details[open] { border-color: #839ff3; }
+.architecture-node summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.architecture-node summary::-webkit-details-marker { display: none; }
+.architecture-node summary:focus-visible { outline-offset: -4px; }
+.architecture-node summary:hover { background: #e8efff; }
+.architecture-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #233d9b;
+  color: #e8efff;
+  box-shadow: inset 0 1px 2px #a8c2ff8c;
+}
+.architecture-node-text strong,.architecture-node-text small { display: block; }
+.architecture-node-text strong { font-size: 15px; }
+.architecture-node-text small { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.architecture-chevron { color: var(--blue); transition: transform .18s ease-out; }
+.architecture-node details[open] .architecture-chevron { transform: rotate(180deg); }
+.architecture-node dl { display: grid; gap: 12px; margin: 0 13px; padding: 13px 0; border-top: 1px solid #cfdbf5; }
+.architecture-node dt { color: #243d94; font-size: 12px; font-weight: 720; }
+.architecture-node dd { margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .architecture-node:not(:last-child):has(details[open])::after {
+    background: linear-gradient(90deg, #899feb 30%, #254afa 50%, #899feb 70%) 100% 0 / 300% 100%;
+    animation: architecture-signal .65s ease-out;
+  }
+  .architecture-node details[open] dl { animation: architecture-details-in .22s ease-out both; }
+  @keyframes architecture-signal { to { background-position: 0 0; } }
+  @keyframes architecture-details-in {
+    from { opacity: .5; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (max-width: 760px) {
+  .architecture-flow { --architecture-gap: 16px; grid-template-columns: minmax(0, 1fr); margin-top: 19px; }
+  .architecture-node:not(:last-child)::after { top: 100%; left: 30px; width: 2px; height: var(--architecture-gap); }
+}
