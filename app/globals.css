@@ -1030,3 +1030,20 @@ html:has(.case-dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .dashboard-report,.stack-builder { grid-template-columns: minmax(0, 1fr); }
 }
+
+.family-case-cover {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 0;
+  aspect-ratio: 8 / 5;
+  padding: 18px;
+  color: #fff;
+  background:
+    linear-gradient(#9fb8ff20 1px, transparent 1px) 0 0 / 27px 27px,
+    linear-gradient(90deg, #9fb8ff20 1px, transparent 1px) 0 0 / 27px 27px,
+    radial-gradient(ellipse at 68% 28%, #435ddf, #152753 54%, #10192f 82%);
+}
+.family-case-cover svg { color: #9dc2ff; }
+.family-case-cover span { font-size: clamp(24px, 4vw, 52px); font-weight: 760; letter-spacing: -.05em; }

@@ -2,7 +2,7 @@ import { CaseCarousel } from './case-carousel';
 import { FlowersOrder } from './flowers-order';
 import { CaseScreenshot } from './case-screenshot';
 import { assetPath } from '../app/assets';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Smartphone } from 'lucide-react';
 import { portfolio } from '../app/cases';
 
 export function CaseStudies() {
@@ -14,15 +14,22 @@ export function CaseStudies() {
         <CaseCarousel>
           {portfolio.items.map((item) => (
             <article className="case-card" key={item.id}>
-              <CaseScreenshot src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} title={item.title} />
+              {item.imageAlt ? (
+                <CaseScreenshot src={assetPath(`/cases/${item.id}.webp`)} alt={item.imageAlt} title={item.title} />
+              ) : (
+                <div className="family-case-cover" aria-hidden="true">
+                  <Smartphone size={32} />
+                  <span>{item.title}</span>
+                </div>
+              )}
               <div className="case-copy">
                 <div className="case-header">
                   <div>
                     <p className="case-category">{item.category}</p>
                     <h3>{item.title}</h3>
                   </div>
-                  <a className="case-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${portfolio.linkLabel} ${item.title}`}>
-                    {portfolio.linkLabel}<ArrowUpRight size={17} aria-hidden="true" />
+                  <a className="case-link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.linkLabel ?? portfolio.linkLabel} ${item.title}`}>
+                    {item.linkLabel ?? portfolio.linkLabel}<ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>
                 <dl>
