@@ -64,6 +64,6 @@ export default function Home() {
           </a>
         </div></div><div className="final-art" aria-hidden="true"><div /><div /><div /><ArrowUpRight /></div></div></section>
     </main>
-    <footer className="shell footer"><a href="#top" className="brand" aria-label="NEXORA, в начало"><img src={assetPath('/nexora.webp')} width="115" height="23" alt="NEXORA" /></a><a href="https://nexora-sales-artem-718.stripyhero6.chatgpt.site" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold" title="Вход для команды NEXORA">CRM</a><a href={content.bot} target="_blank" rel="noopener noreferrer">Telegram <ArrowUpRight size={15} aria-hidden="true" /></a></footer>
+    <footer className="shell footer"><a href="#top" className="brand" aria-label="NEXORA, в начало"><img src={assetPath('/nexora.webp')} width="115" height="23" alt="NEXORA" /></a><a href={content.bot} target="_blank" rel="noopener noreferrer">Telegram <ArrowUpRight size={15} aria-hidden="true" /></a></footer>
   </>;
 }
